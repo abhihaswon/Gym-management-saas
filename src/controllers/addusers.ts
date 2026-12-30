@@ -10,7 +10,7 @@ export interface userdataTypes {
 }
 
 export const userDataAdd = async(req:Request,res:Response)=>{
-    const {name,age,gender,phone,email} = req.body as dataTypes
+    const {name,age,gender,phone,email} = req.body as userdataTypes
     try{
         const userDataadded = await pool.query('INSERT INTO gymusers (name,age,gender,phone,email) VALUES($1,$2,$3,$4,$5)',
                     [name,age,gender,phone,email]
