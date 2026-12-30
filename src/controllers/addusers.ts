@@ -1,7 +1,7 @@
 import {pool} from "../connection.js"
 import type {Request,Response} from "express"
 
-interface dataTypes {
+export interface userdataTypes {
     name:string,
     age:number,
     gender:string,
@@ -17,9 +17,10 @@ export const userDataAdd = async(req:Request,res:Response)=>{
         )
         if(userDataadded.rowCount !== 0) return res.status(201).send("Added")
     }
-    catch(error){
+    catch(error:any){
         console.error(error)
-        res.status(500).send("Internal server error")
+        if(error.code == "23505") {return res.status(409).send("User already exists")}
+        else {res.status(500).send("Internal server error")}
     }
     
 }
